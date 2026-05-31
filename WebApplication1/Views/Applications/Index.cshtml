@@ -1,0 +1,39 @@
+@model List<WebApplication1.Models.Application>
+
+<h1>Job Applications</h1>
+
+<a asp-action="Create" class="btn btn-primary">
+    Add New Application
+</a>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Company</th>
+        <th>Position</th>
+        <th>Status</th>
+        <th>Applied Date</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    @if (Model.Any())
+    {
+        foreach (var app in Model)
+        {
+            <tr>
+                <td>@app.Company</td>
+                <td>@app.Position</td>
+                <td>@app.Status</td>
+                <td>@app.AppliedDate</td>
+            </tr>
+        }
+    }
+    else
+    {
+        <tr>
+            <td colspan="4">No applications yet.</td>
+        </tr>
+    }
+    </tbody>
+</table>

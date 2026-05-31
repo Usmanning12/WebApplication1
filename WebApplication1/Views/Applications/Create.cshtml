@@ -1,0 +1,26 @@
+@model WebApplication1.Models.Application
+
+<h1>Add Job Application</h1>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Company</label>
+        <input asp-for="Company" class="form-control" />
+    </div>
+
+    <div>
+        <label>Position</label>
+        <input asp-for="Position" class="form-control" />
+    </div>
+
+    <div>
+        <label>Status</label>
+        <input asp-for="Status" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">
+        Save
+    </button>
+
+</form>
