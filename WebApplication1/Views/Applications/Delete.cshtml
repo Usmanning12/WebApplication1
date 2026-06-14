@@ -12,7 +12,7 @@
     <p><strong>Company:</strong> @Model.Company</p>
     <p><strong>Role:</strong> @Model.Position</p>
     <p><strong>Status:</strong> @Model.Status</p>
-    <p><strong>Date Applied:</strong> @Model.AppliedDate?.ToString("MM/dd/yyyy")</p>
+    <p><strong>Date Applied:</strong> @Model.AppliedDate.ToString("MM/dd/yyyy")</p>
 </div>
 
 <form asp-action="Delete" method="post">

@@ -15,13 +15,31 @@ namespace WebApplication1.Controllers
         }
 
         // READ: /Applications
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string searchString, ApplicationStatus? statusFilter)
         {
-            var applications = await _context.Applications
-                .OrderByDescending(a => a.AppliedDate)
-                .ToListAsync();
+            var applications = from a in _context.Applications
+                select a;
 
-            return View(applications);
+            // Search
+            if (!string.IsNullOrEmpty(searchString))
+            {
+                applications = applications.Where(a => a.Company.Contains(searchString));
+            }
+
+            // Filter
+            if (statusFilter.HasValue)
+            {
+                applications = applications.Where(a => a.Status == statusFilter);
+            }
+
+            // 📊 DASHBOARD STATS
+            ViewBag.Total = _context.Applications.Count();
+            ViewBag.Applied = _context.Applications.Count(a => a.Status == ApplicationStatus.Applied);
+            ViewBag.Interviewing = _context.Applications.Count(a => a.Status == ApplicationStatus.Interviewing);
+            ViewBag.Offers = _context.Applications.Count(a => a.Status == ApplicationStatus.Offer);
+            ViewBag.Rejected = _context.Applications.Count(a => a.Status == ApplicationStatus.Rejected);
+
+            return View(await applications.ToListAsync());
         }
 
         // DETAILS: /Applications/Details/5
@@ -45,20 +63,22 @@ namespace WebApplication1.Controllers
 
         // CREATE (POST)
         [HttpPost]
-        
-        
-        
-            public IActionResult Create(Application application)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Application application)
+        {
+            if (ModelState.IsValid)
             {
-                application.AppliedDate = DateTime.Now;
+                application.AppliedDate = DateTime.UtcNow;
+                application.Status = ApplicationStatus.Applied;
 
-                _context.Applications.Add(application);
-                _context.SaveChanges();
-
-                return RedirectToAction("Index");
+                _context.Add(application);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
             }
 
-           
+            return View(application);
+        }
+
 
         // GET: Applications/Edit/5
         public async Task<IActionResult> Edit(int? id)
@@ -72,7 +92,7 @@ namespace WebApplication1.Controllers
         }
 
 
-// POST: Applications/Edit/5
+        // POST: Applications/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Application application)
@@ -95,10 +115,43 @@ namespace WebApplication1.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        public IActionResult Delete()
-        {
-            throw new NotImplementedException();
-        }
+        
+        
+            public async Task<IActionResult> Delete(int? id)
+            {
+                if (id == null)
+                {
+                    return NotFound();
+                }
+
+                var application = await _context.Applications
+                    .FirstOrDefaultAsync(m => m.Id == id);
+
+                if (application == null)
+                {
+                    return NotFound();
+                }
+
+                return View(application);
+            }
+            
+            [HttpPost, ActionName("Delete")]
+            [ValidateAntiForgeryToken]
+            public async Task<IActionResult> DeleteConfirmed(int id)
+            {
+                var application = await _context.Applications.FindAsync(id);
+
+                if (application != null)
+                {
+                    _context.Applications.Remove(application);
+                    await _context.SaveChangesAsync();
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+            
+            
+        
         
         public async Task<IActionResult> Dashboard()
         {
@@ -113,5 +166,7 @@ namespace WebApplication1.Controllers
 
             return View(data);
         }
+        
+        
     }
 }    

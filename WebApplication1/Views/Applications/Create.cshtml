@@ -14,11 +14,12 @@
         <input asp-for="Position" class="form-control" />
     </div>
 
-    <div>
-        <label>Status</label>
-        <input asp-for="Status" class="form-control" />
+    <div class="form-group">
+        <label asp-for="Status"></label>
+        <select asp-for="Status" class="form-control"
+                asp-items="Html.GetEnumSelectList<ApplicationStatus>()">
+        </select>
     </div>
-
     <button type="submit" class="btn btn-primary mt-2">
         Save
     </button>

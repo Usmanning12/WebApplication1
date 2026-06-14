@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WebApplication1.Data;
+using WebApplication1.Models;
 using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
@@ -24,7 +25,11 @@ public class EmailController : Controller
         {
             var app = _parser.Parse(email);
 
-            app.Status = _statusService.GetStatus(email);
+            Console.WriteLine($"Company: {app.Company}");
+            Console.WriteLine($"Position: {app.Position}");
+
+            // FIX: use correct variable name
+            app.Status = ApplicationStatus.Applied;
             app.AppliedDate = DateTime.Now;
 
             _context.Applications.Add(app);
@@ -34,4 +39,8 @@ public class EmailController : Controller
 
         return RedirectToAction("Index", "Applications");
     }
+        
+
+        
+    
 }

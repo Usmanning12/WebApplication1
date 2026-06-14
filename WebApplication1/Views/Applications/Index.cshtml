@@ -1,6 +1,20 @@
 @model IEnumerable<WebApplication1.Models.Application>
-
+@using WebApplication1.Models
 <h1>Job Applications</h1>
+
+<form method="get" class="mb-3">
+    <input type="text" name="searchString" placeholder="Search company..." />
+
+    <select name="statusFilter">
+        <option value="">All Statuses</option>
+        @foreach (var status in Enum.GetValues(typeof(ApplicationStatus)))
+        {
+            <option value="@status">@status</option>
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary">Filter</button>
+</form>
 
 <a asp-action="Create" class="btn btn-primary">
    Add New Application

@@ -10,7 +10,7 @@
     <p><strong>Company:</strong> @Model.Company</p>
     <p><strong>Role:</strong> @Model.Position</p>
     <p><strong>Status:</strong> @Model.Status</p>
-    <p><strong>Date Applied:</strong> @Model.AppliedDate?.ToString("MM/dd/yyyy")</p>
+    <p><strong>Date Applied:</strong> @Model.AppliedDate.ToString("MM/dd/yyyy")</p>
 </div>
 
 <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning mt-3">Edit</a>
