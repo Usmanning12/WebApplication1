@@ -8,7 +8,7 @@ builder.Services.AddControllersWithViews();
 
 // DATABASE CONFIGURATION
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseInMemoryDatabase("JobTracker"));
+    options.UseSqlite("Data Source=jobtracker.db"));
 
 var app = builder.Build();
 

@@ -1,0 +1,57 @@
+@model IEnumerable<dynamic>
+@using System.Text.Json
+
+<h2>Job Application Dashboard</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Status</th>
+        <th>Count</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Status</td>
+            <td>@item.Count</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@{
+    var chartData = Model.Select(x => new
+    {
+        status = x.Status,
+        count = x.Count
+    });
+}
+
+<div style="max-width:600px;">
+    <canvas id="statusChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const data = @Html.Raw(JsonSerializer.Serialize(chartData));
+
+    const labels = data.map(x => x.status);
+    const values = data.map(x => x.count);
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Applications',
+                data: values
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>

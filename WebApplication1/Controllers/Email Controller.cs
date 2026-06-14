@@ -25,7 +25,7 @@ public class EmailController : Controller
             var app = _parser.Parse(email);
 
             app.Status = _statusService.GetStatus(email);
-            app.DateReceived = DateTime.Now;
+            app.AppliedDate = DateTime.Now;
 
             _context.Applications.Add(app);
         }

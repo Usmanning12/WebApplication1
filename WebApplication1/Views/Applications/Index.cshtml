@@ -1,9 +1,9 @@
-@model List<WebApplication1.Models.Application>
+@model IEnumerable<WebApplication1.Models.Application>
 
 <h1>Job Applications</h1>
 
 <a asp-action="Create" class="btn btn-primary">
-    Add New Application
+   Add New Application
 </a>
 
 <table class="table">
@@ -13,6 +13,7 @@
         <th>Position</th>
         <th>Status</th>
         <th>Applied Date</th>
+        <th>Actions</th>
     </tr>
     </thead>
 
@@ -26,13 +27,19 @@
                 <td>@app.Position</td>
                 <td>@app.Status</td>
                 <td>@app.AppliedDate</td>
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@app.Id" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@app.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@app.Id" class="btn btn-danger btn-sm">Delete</a>
+                </td>
             </tr>
         }
     }
     else
     {
         <tr>
-            <td colspan="4">No applications yet.</td>
+            <td colspan="5">No applications yet.</td>
         </tr>
     }
     </tbody>
